@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your Giga Pet</title>
+    <meta name="description" content="A Giga Pet game made with HTML, CSS, JavaScript and jQuery for CIT 384">
+    <link rel="icon" href="images/mochi.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <h1>This is your Giga Pet</h1>
+      <p class="subtitle">Keep your pup happy, healthy, and rested. Click the buttons or use the keyboard shortcuts.</p>
+
+      <!-- Pet picker. The buttons get built in script.js from the pets array (object constructor extra credit) -->
+      <nav class="pet-picker" aria-label="Choose a pet"></nav>
+    </header>
+
+    <main>
+      <section class="pet-image-container">
+        <!-- Speech bubble that shows what the pet says after every button press -->
+        <div class="speech-bubble" aria-live="polite">Hi! Pick something for us to do!</div>
+
+        <!-- New pet image (original drawing, the src changes when you switch pets) -->
+        <img class="pet-image" src="images/mochi.svg" alt="Cartoon puppy">
+
+        <!-- Little hearts / sweat drops get added here by JavaScript for animations -->
+        <div class="effects"></div>
+      </section>
+
+      <section class="dashboard">
+        <div class="stat">Name: <strong><span class="name"></span></strong></div>
+        <div class="stat">Weight: <strong><span class="weight"></span> pounds</strong></div>
+        <div class="stat">Happiness: <strong><span class="happiness"></span> tail wags (per min)</strong></div>
+
+        <!-- New behavior for the new Nap button: energy level with a progress bar -->
+        <div class="stat">Energy: <strong><span class="energy"></span> / 100</strong></div>
+        <div class="energy-bar"><div class="energy-fill"></div></div>
+
+        <div class="stat">Mood: <strong><span class="mood"></span></strong></div>
+
+        <div class="button-container">
+          <button class="treat-button" data-key="T">Treat <kbd>T</kbd></button>
+          <button class="play-button" data-key="P">Play <kbd>P</kbd></button>
+          <button class="exercise-button" data-key="E">Exercise <kbd>E</kbd></button>
+          <!-- New action button -->
+          <button class="nap-button" data-key="N">Nap <kbd>N</kbd></button>
+        </div>
+
+        <label class="sound-toggle">
+          <input type="checkbox" class="sound-checkbox" checked> Sound effects
+        </label>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made by Nathan Mancilla for CIT 384. Pet drawings are original SVGs made for this project.</p>
+    </footer>
+
+    <!-- jQuery has to load before script.js so the $ function exists -->
+    <script src="https://code.jquery.com/jquery-2.2.1.min.js"
+            integrity="sha256-gvQgAFzTH6trSrAWoH1iPo9Xc96QxSZ3feW6kem+O00="
+            crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

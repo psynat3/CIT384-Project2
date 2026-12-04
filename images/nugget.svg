@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <!-- Original cartoon puppy drawn for the Giga Pet project -->
+  <ellipse cx="150" cy="282" rx="95" ry="10" fill="#000" opacity="0.12"/>
+  <!-- tail -->
+  <path d="M215 205 Q265 170 250 130" stroke="#c9a27e" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <!-- body -->
+  <ellipse cx="150" cy="215" rx="78" ry="62" fill="#f4f1ea"/>
+  <ellipse cx="150" cy="232" rx="45" ry="38" fill="#ffffff"/>
+  <!-- feet -->
+  <ellipse cx="108" cy="272" rx="24" ry="13" fill="#c9a27e"/>
+  <ellipse cx="192" cy="272" rx="24" ry="13" fill="#c9a27e"/>
+  <!-- collar -->
+  <rect x="98" y="158" width="104" height="16" rx="8" fill="#6a4cff"/>
+  <circle cx="150" cy="180" r="9" fill="#f5c542" stroke="#c99a1d" stroke-width="2"/>
+  <!-- ears -->
+  <path d="M85 70 Q45 80 52 150 Q60 175 88 150 Z" fill="#c9a27e"/>
+  <path d="M215 70 Q255 80 248 150 Q240 175 212 150 Z" fill="#c9a27e"/>
+  <!-- head -->
+  <circle cx="150" cy="105" r="68" fill="#f4f1ea"/>
+  <ellipse cx="178" cy="82" rx="22" ry="18" fill="#c9a27e" opacity="0.8"/>
+  <!-- muzzle -->
+  <ellipse cx="150" cy="130" rx="38" ry="28" fill="#ffffff"/>
+  <!-- eyes -->
+  <circle cx="125" cy="98" r="9" fill="#222"/>
+  <circle cx="175" cy="98" r="9" fill="#222"/>
+  <circle cx="128" cy="95" r="3" fill="#fff"/>
+  <circle cx="178" cy="95" r="3" fill="#fff"/>
+  <!-- cheeks -->
+  <circle cx="108" cy="122" r="8" fill="#ff8fa3" opacity="0.5"/>
+  <circle cx="192" cy="122" r="8" fill="#ff8fa3" opacity="0.5"/>
+  <!-- nose and mouth -->
+  <ellipse cx="150" cy="120" rx="11" ry="8" fill="#222"/>
+  <path d="M150 128 L150 136 M150 136 Q140 146 132 138 M150 136 Q160 146 168 138" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M143 142 Q150 158 157 142 Z" fill="#ff6f8a"/>
+</svg>

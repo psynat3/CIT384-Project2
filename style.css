@@ -1,0 +1,254 @@
+/* ===== Basic page setup ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: helvetica, arial, sans-serif;
+  margin: 0;
+  padding: 25px;
+  background: linear-gradient(180deg, #eaf4ff 0%, #fdf6ec 100%);
+  min-height: 100vh;
+  color: #1e2835;
+}
+
+header {
+  border-bottom: 2px solid #1e2835;
+  padding-bottom: 15px;
+}
+
+h1 {
+  font-weight: bold;
+  color: #1e2835;
+  margin: 0 0 5px 0;
+}
+
+.subtitle {
+  margin: 0 0 12px 0;
+  color: #4a5563;
+}
+
+p {
+  max-width: 600px;
+}
+
+/* ===== Pet picker buttons (built by JS) ===== */
+.pet-picker button {
+  font-size: 14px;
+  padding: 6px 14px;
+  margin-right: 8px;
+  border: 2px solid #1e2835;
+  border-radius: 20px;
+  background: #fff;
+  color: #1e2835;
+  cursor: pointer;
+}
+
+.pet-picker button.selected {
+  background: #1e2835;
+  color: #fff;
+}
+
+/* ===== Main layout (flexbox instead of the old floats) ===== */
+main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  align-items: flex-start;
+  padding: 20px 0;
+}
+
+.pet-image-container {
+  position: relative;
+  padding: 70px 10px 10px 10px;
+  width: 320px;
+  text-align: center;
+}
+
+.pet-image {
+  height: 250px;
+  transition: filter 0.4s;
+}
+
+/* Pet looks gray and droopy when it is sad (happiness is 0) */
+.pet-image.sad {
+  filter: grayscale(0.9) brightness(0.9);
+}
+
+/* Pet looks a little faded when it has no energy */
+.pet-image.tired {
+  opacity: 0.6;
+}
+
+/* ===== Speech bubble notification ===== */
+.speech-bubble {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  background: #fff;
+  border: 2px solid #1e2835;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 15px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Little triangle under the bubble so it looks like the pet is talking */
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  margin-left: -10px;
+  border-width: 12px 10px 0 10px;
+  border-style: solid;
+  border-color: #1e2835 transparent transparent transparent;
+}
+
+.speech-bubble.warning {
+  background: #fff1f1;
+  border-color: #d62839;
+}
+
+.speech-bubble.warning::after {
+  border-top-color: #d62839;
+}
+
+/* ===== Floating effects (hearts, sweat drops, zzz) ===== */
+.effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.effect {
+  position: absolute;
+  font-size: 28px;
+  animation: floatUp 1.2s ease-out forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to   { transform: translateY(-90px); opacity: 0; }
+}
+
+/* ===== Pet animations ===== */
+.bounce { animation: bounce 0.6s ease; }
+.shake  { animation: shake 0.5s ease; }
+.wiggle { animation: wiggle 0.6s ease; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-30px); }
+  60% { transform: translateY(0); }
+  80% { transform: translateY(-10px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-12px); }
+  40%, 80% { transform: translateX(12px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+/* ===== Dashboard ===== */
+.dashboard {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  min-width: 340px;
+}
+
+.dashboard .stat {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.energy-bar {
+  width: 100%;
+  height: 14px;
+  background: #e2e6ea;
+  border-radius: 7px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.energy-fill {
+  height: 100%;
+  width: 50%;
+  background: #2a9d8f;
+  transition: width 0.4s, background-color 0.4s;
+}
+
+.energy-fill.low {
+  background: #e63946;
+}
+
+/* ===== Action buttons ===== */
+.button-container {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.button-container button {
+  width: 120px;
+  padding: 8px 0;
+  text-align: center;
+  font-size: 15px;
+  background-color: #1e2835;
+  border: 1px solid #404853;
+  border-radius: 8px;
+  cursor: pointer;
+  background-image: linear-gradient(to bottom, rgba(246, 246, 246, 0.1) 0%, rgba(30, 40, 53, 0) 66%);
+  color: #fafafa;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.button-container button:active {
+  transform: scale(0.95);
+}
+
+/* The button you just pressed gets highlighted... */
+.button-container button.active {
+  background-color: #2a9d8f;
+}
+
+/* ...and the other buttons (its siblings) get dimmed */
+.button-container button.dimmed {
+  opacity: 0.45;
+}
+
+kbd {
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  padding: 1px 4px;
+  margin-left: 4px;
+}
+
+.sound-toggle {
+  display: block;
+  margin-top: 16px;
+  font-size: 14px;
+  color: #4a5563;
+  cursor: pointer;
+}
+
+/* ===== Footer ===== */
+footer {
+  padding-top: 15px;
+  border-top: 1px solid #1e2835;
+  color: #4a5563;
+  font-size: 14px;
+}
